@@ -1,0 +1,38 @@
+name: Decode firmware release
+# Firmware .bin files are pushed as Base64 text (.b64) because the
+# Muse GitHub connector push is UTF-8 text only. This workflow
+# decodes them back to .bin, verifies SHA-256, and publishes them
+# as GitHub Release assets (same style as Borewellpump-Firmware-).
+on:
+  push:
+    branches: [main]
+    paths: ["releases/**/*.b64"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  decode-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode, verify and publish each release folder
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for dir in releases/*/; do
+            tag="$(basename "$dir")"
+            out="$(mktemp -d)"
+            for f in "$dir"*.b64; do
+              base64 -d "$f" > "$out/$(basename "${f%.b64}")"
+            done
+            cp "$dir/SHA256SUMS.txt" "$out/"
+            (cd "$out" && sha256sum -c SHA256SUMS.txt)
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release upload "$tag" "$out"/* --clobber
+            else
+              gh release create "$tag" "$out"/* --title "Firmware $tag" \
+                --notes "Decoded from Base64 in releases/$tag, SHA-256 verified by workflow."
+            fi
+            echo "Published release $tag"
+          done
