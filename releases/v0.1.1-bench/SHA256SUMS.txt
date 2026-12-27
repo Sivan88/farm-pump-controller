@@ -1,0 +1,2 @@
+9a40b7106a2f461b42e542749f33c2dafe82fee90530fee20b9c6c637c9d2360  farm-pump-v0.1.1-bench-esp32s3-FULLFLASH.bin
+d4b1bc102e9f271412138aee7907cbecf3f4534af6b57b3f240bdc3c4d6c2495  firmware-v0.1.1-bench-esp32s3.bin
