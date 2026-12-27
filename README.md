@@ -167,3 +167,14 @@ src/storage.cpp       NVS persistence (Preferences)
   remote OTA (MQTT command -> HTTPS download -> inactive partition ->
   verify -> reboot -> report version; inhibited while pump runs).
   Local AUTO control stays independent of cloud.
+  Broker is ready: EMQX Cloud Serverless (Singapore),
+  `n616080e.aka.ap-southeast-1.emqxsl.com`, board TLS 8883,
+  dashboard WSS 8084, topic base `farm/tvl1/bw1`, board login `bw1`,
+  dashboard login `dash-sivan`. Passwords are never stored in this
+  repo/Drive/bin; entered on board setup page, kept in NVS.
+  Full details: [docs/EMQX-MQTT.md](docs/EMQX-MQTT.md)
+- Release system: source in GitHub `Sivan88/farm-pump-controller`;
+  .bin files pushed as Base64 in `releases/<version>/` and decoded,
+  SHA-256 verified and published as GitHub Release assets by
+  `.github/workflows/decode-firmware.yml`; archive + log also in
+  Google Drive `Farm Digitizing/Firmware`.
